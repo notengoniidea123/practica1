@@ -1,0 +1,10 @@
+// sleep (pág. 33)
+try{
+    Thread.sleep(5*60*1000); // Duerme durante 5 minutos
+}catch(InterruptedException ex){}
+ 
+// join (pág. 46)
+Thread t = new Thread();
+t.start();
+t.join();
+ 
