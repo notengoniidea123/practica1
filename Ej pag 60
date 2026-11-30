@@ -1,0 +1,51 @@
+public class ThreadA {
+
+    public static void main(String[] args) {
+
+        ThreadB b = new ThreadB();
+
+        b.start();
+
+        synchronized (b) {
+
+            try {
+
+                System.out.println(
+                    "Esperando a que B se complete..."
+                );
+
+                while (!b.terminado) {
+                    b.wait();
+                }
+
+            } catch (InterruptedException ex) {
+
+                Thread.currentThread().interrupt();
+                return;
+            }
+
+            System.out.println("Total: " + b.total);
+        }
+    }
+}
+
+
+public class ThreadB extends Thread {
+
+    long total = 0;
+    boolean terminado = false;
+
+    @Override
+    public void run() {
+
+        synchronized (this) {
+
+            for (long i = 0; i < 1000000000L; i++) {
+                total += i;
+            }
+
+            terminado = true;
+            notifyAll();
+        }
+    }
+}
