@@ -1,1 +1,33 @@
-fyut
+/*La clase Thread está en el paquete java.lang. Por tanto, no es
+necesario el import.*/
+ 
+public class ThreadEjemplo extends Thread {
+ 
+    /*El constructor public Thread(String str) recibe un parámetro que es la
+    identificación del Thread.*/
+    public ThreadEjemplo(String str) {
+        super(str); /*super, sólo representa la parte heredada de la clase base*/
+    }
+ 
+    /*El método run() contiene el bloque de ejecución del Thread.
+    Dentro de él, el método getName() devuelve el nombre del
+    Thread (el que se ha pasado como argumento al constructor).*/
+    public void run() {
+        for (int i = 0; i < 10; i++)
+            System.out.println(i + " " + getName());
+ 
+        System.out.println("Termina thread " + getName());
+    }
+ 
+    /*El método main crea dos objetos de clase ThreadEjemplo y los inicia con la
+    llamada al método start().
+    El hilo cambia de estado nuevo o new a estado de ejecución o runnable.
+    Cuando el hilo tenga su turno de ejecutarse, el método run() del objeto al que
+    refiere se ejecuta*/
+    public static void main(String[] args) {
+        new ThreadEjemplo("Pepe").start();
+        new ThreadEjemplo("Juan").start();
+        System.out.println("Termina thread main");
+    }
+}
+ 
