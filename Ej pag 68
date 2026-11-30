@@ -1,0 +1,6 @@
+public int square(int n) {
+
+    int s = n * n;
+
+    return s;
+}
