@@ -1,0 +1,29 @@
+/*Se implementa la interface Runnable en lugar de extender la
+clase Thread.
+El constructor que había antes no es necesario.*/
+ 
+public class ThreadEjemplo1 implements Runnable {
+ 
+    public void run() {
+        for (int i = 0; i < 5; i++)
+            System.out.println(i + " " + Thread.currentThread().getName());
+        System.out.println("Termina thread " + Thread.currentThread().getName());
+    }
+ 
+    /*Primero se crea la instancia de nuestra clase.
+    Después se crea una instancia de la clase Thread, pasando como parámetros
+    la referencia de nuestro objeto y el nombre del nuevo thread.
+    Por último se llama al método start de la clase thread. Este método iniciará
+    el nuevo thread y llamará al método run() de nuestra clase.*/
+    public static void main(String[] args) {
+        ThreadEjemplo1 ejemplo = new ThreadEjemplo1();
+        Thread thread = new Thread(ejemplo, "Pepe");
+        thread.start();
+ 
+        ThreadEjemplo1 ejemplo1 = new ThreadEjemplo1();
+        Thread thread1 = new Thread(ejemplo1, "Juan");
+        thread1.start();
+ 
+        System.out.println("Termina thread main");
+    }
+}
